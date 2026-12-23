@@ -48,7 +48,7 @@ def _fetch_event_log(log_txt_path: Path) -> None:
         '/q:"*[*[EventID=7001 or EventID=7002]]" '
         f'> "{log_txt_path}"'
     )
-    subprocess.run(cmd, shell=True)
+    subprocess.run(cmd, shell=True, check=True)
 
 
 def _convert_log_to_csv(log_txt_path: Path, log_csv_path: Path) -> None:

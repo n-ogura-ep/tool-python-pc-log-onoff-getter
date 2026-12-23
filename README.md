@@ -25,7 +25,7 @@ Windows 端末のイベントログから、指定した開始日〜現在まで
 ## 必要環境
 
 - OS: Windows（`wevtutil` コマンドに依存するため Windows 専用）
-- Python >= 3.13
+- Python >= 3.14
 - パッケージ管理: [uv](https://docs.astral.sh/uv/)
 
 ## セットアップ
@@ -62,7 +62,7 @@ uv run python pc_log_on_off.py
 ## 開発者向け情報（メンテナンス）
 
 - Host OS: Windows
-- Python: >= 3.13
+- Python: >= 3.14
 - パッケージ管理は **uv** を使用すること
 - Lint / Format は **ruff** を使用すること
 
@@ -73,6 +73,16 @@ uv run ruff check .
 # Format
 uv run ruff format .
 ```
+
+### 依存関係の自動更新
+
+GitHub Dependabot が毎週 `pyproject.toml` / `uv.lock` の更新と、GitHub Actions の更新を確認します。
+実行時依存関係と開発依存関係の minor/patch 更新はそれぞれグループ化し、major 更新は個別の
+Pull Request として作成されます。
+
+Dependabot の Pull Request では Windows 環境の CI がロック済み依存関係のインストール、
+Ruff の lint、format check を実行します。更新は自動マージせず、CI 結果と変更内容を確認してから
+手動でマージしてください。
 
 ### プロジェクト構成
 

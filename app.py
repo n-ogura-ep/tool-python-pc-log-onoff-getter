@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import tkinter as tk
 from tkinter import messagebox
 
@@ -22,7 +23,7 @@ def run_get_log(entry: tk.Entry) -> None:
     try:
         get_log(start_date)
         messagebox.showinfo("完了", "ログの取得と保存が完了しました。")
-    except Exception as e:
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
         messagebox.showerror("エラー", f"処理中にエラーが発生しました:\n{e}")
 
 
